@@ -1,0 +1,37 @@
+# Builds the site on every pull request (without deploying) so changes are checked before merge.
+# gallery.yml only deploys on pushes to master; its job is skipped for pull requests.
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build gallery
+        run: docker run --rm -v "$(pwd):/work" ghcr.io/thumbsup/thumbsup /bin/sh -c "cd /work/ && thumbsup --config config.json"
+      - name: Customize HTML
+        run: sudo bash customize_html.sh
+      - name: Check the pages exist
+        run: |
+          test -s build_output/index.html
+          test -s build_output/Unit-2B.html
+          grep -q 'rh-availability' build_output/public/desc_index.js
+      - name: Upload a preview of the built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-preview
+          path: build_output
+          retention-days: 7
