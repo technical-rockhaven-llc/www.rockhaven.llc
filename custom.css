@@ -156,6 +156,18 @@ ul.rh li::before {
   font-weight: 600;
 }
 
+/* Green banner variant, used once a unit is listed */
+.rh-banner.rh-banner-available {
+  background-color: #dcfce7;
+  border-left-color: #16a34a;
+  color: #0b2e10;
+}
+
+.rh-banner.rh-banner-available a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .rh-nav li {
   margin: 0.5rem 0;
 }
