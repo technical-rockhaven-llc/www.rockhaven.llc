@@ -1,4 +1,4 @@
-// Move the #albums thumbnails into the side-by-side layout
+// Move the #albums thumbnails right below the availability table
 document.addEventListener('DOMContentLoaded', function() {
   const albumsDiv = document.getElementById('albums');
   const placeholder = document.querySelector('.rh-thumbs-placeholder');
