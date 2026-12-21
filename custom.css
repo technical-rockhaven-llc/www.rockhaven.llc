@@ -145,6 +145,11 @@ ul.rh li::before {
   font-style: italic;
 }
 
+/* Bedroom/bathroom count: keep "3BR / 2BA" on one line on narrow screens */
+.rh-availability td.rh-size {
+  white-space: nowrap;
+}
+
 /* Banner at the top of a unit page */
 .rh-banner {
   margin: 0 0 1.5rem 0;
