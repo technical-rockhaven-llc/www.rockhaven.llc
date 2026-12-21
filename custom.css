@@ -336,7 +336,7 @@ header h1 a:hover {
 }
 
 header h1 a::after {
-  content: "5 minute walk to UPMC Shadyside";
+  content: "Bloomfield at the edge of Shadyside \00B7  5 minute walk to UPMC Shadyside \00B7  Buses to Oakland, Downtown & East Liberty";
   display: block;
   font-size: 1.125rem;
   font-weight: 400;
