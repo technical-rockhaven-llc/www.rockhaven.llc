@@ -47,6 +47,7 @@ To add a page for another unit: add `gallery/<Unit name>/` with photos, a `desc_
 - Keep pages readable on a phone (about 360px wide) as well as on a desktop.
 - Use HTML entities the way the existing files do (`&ndash;`, `&prime;`, `&amp;`).
 - End with a short summary of what changed and how you checked it.
+- Put details in the issue, PR description, and comments linking to specific sources where you get information from, especially when utilizing web search.
 
 ## Source of truth
 
