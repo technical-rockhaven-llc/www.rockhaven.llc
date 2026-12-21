@@ -1,0 +1,49 @@
+# Builds the site for each pull request, screenshots every page (desktop + phone) next to the live site,
+# and posts them as a PR comment, so reviewers can see the change without downloading anything.
+name: PR screenshots
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: write        # store images on the pr-screenshots branch
+  pull-requests: write   # post the comment
+
+concurrency:
+  group: shots-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    # PRs from forks get a read-only token; only run for branches in this repo (agent and owner PRs).
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build site
+        run: |
+          docker run --rm -v "$(pwd):/work" ghcr.io/thumbsup/thumbsup /bin/sh -c "cd /work/ && thumbsup --config config.json"
+          sudo bash customize_html.sh > /dev/null
+
+      - name: Serve the build
+        run: |
+          (cd build_output && nohup python3 -m http.server 8000 > /dev/null 2>&1 &)
+          for i in 1 2 3 4 5; do curl -sf http://localhost:8000/index.html > /dev/null && break; sleep 1; done
+
+      - name: Take screenshots
+        run: |
+          pages=$(cd build_output && ls *.html | tr '\n' ' ')
+          docker run --rm --network host -v "$PWD:/w" -w /w mcr.microsoft.com/playwright:v1.49.1-noble \
+            sh -c "npm install --no-save --silent playwright@1.49.1 > /dev/null 2>&1 && node .github/screenshots/shots.mjs http://localhost:8000 https://rockhaven.llc shots $pages"
+
+      - name: Post screenshots on the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+        run: bash .github/screenshots/publish.sh
