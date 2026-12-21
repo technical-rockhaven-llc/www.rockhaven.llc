@@ -59,8 +59,12 @@ ul.rh li::before {
   align-items: center;
 }
 
+/* Same width as the .rh-nav text column below (800px max, 1.5rem side padding) */
 .rh-table-wrapper {
   flex: 0 0 auto;
+  width: 100%;
+  max-width: 800px;
+  padding: 0 1.5rem;
 }
 
 .rh-thumbs-placeholder {
@@ -71,7 +75,6 @@ ul.rh li::before {
 
 .rh-availability {
   width: 100%;
-  max-width: 400px;
   border-collapse: collapse;
   background-color: var(--bg-white);
   box-shadow: var(--shadow-sm);
@@ -522,12 +525,9 @@ footer a.rh-github:hover {
     font-size: 1rem;
   }
 
+  /* The container's 1rem padding already matches .rh-nav's mobile padding */
   .rh-table-wrapper {
-    width: 100%;
-  }
-
-  .rh-availability {
-    max-width: 100%;
+    padding: 0;
   }
 
 }
