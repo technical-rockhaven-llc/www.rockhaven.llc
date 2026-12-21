@@ -1,4 +1,4 @@
-// Move the #albums thumbnails below the availability table
+// Move the #albums thumbnails right below the availability table
 document.addEventListener('DOMContentLoaded', function() {
   const albumsDiv = document.getElementById('albums');
   const placeholder = document.querySelector('.rh-thumbs-placeholder');
