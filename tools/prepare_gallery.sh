@@ -39,12 +39,11 @@ photo "$PRO-101.jpg" "$A/00-building-front.jpg"        "Front of the building" -
 python3 tools/prepare_photo.py source_photos/building-front.jpg "gallery/$A/01-building-front-summer.jpg" \
     --caption "Front of the building in summer"
 photo "$PRO-102.jpg" "$A/02-front-entrance.jpg"        "Front entrance"
-photo "$PRO-105.jpg" "$A/03-shared-stairwell.jpg"      "Shared stairwell"
-photo "PXL_20260904_231100153.jpg" "$A/04-hallway-ceiling.jpg" "Pressed-tin ceiling in the hallway" --gamma 1.35
-photo "$PRO-126.jpg" "$A/05-rear-of-building.jpg"      "Rear of the building"
-photo "$PRO-132.jpg" "$A/06-grounds-behind-building.jpg" "Grounds behind the building"
-photo "$PRO-128.jpg" "$A/07-garage-and-driveway.jpg"   "Detached garage and driveway"
-photo "$PRO-129.jpg" "$A/08-garage.jpg"                "Detached garage"
+photo "PXL_20260904_231100153.jpg" "$A/03-hallway-ceiling.jpg" "Hallway ceiling" --gamma 1.35
+photo "$PRO-126.jpg" "$A/04-rear-of-building.jpg"      "Rear of the building"
+photo "$PRO-132.jpg" "$A/05-grounds-behind-building.jpg" "Grounds behind the building"
+photo "$PRO-128.jpg" "$A/06-garage-and-driveway.jpg"   "Detached garage and driveway"
+photo "$PRO-129.jpg" "$A/07-garage.jpg"                "Detached garage"
 
 # --- Unit 2B ------------------------------------------------------------------------------
 # 11-building-front.jpg comes from tools/annotate_front_photo.py, 12-floor-plan.png from tools/make_floor_plan.py

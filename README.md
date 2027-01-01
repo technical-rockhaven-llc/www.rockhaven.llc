@@ -39,7 +39,8 @@ Then open http://localhost:8000 in your browser.
 - `custom.css` — the theme overrides, including the tagline under the site title.
 - `logo.svg`, `logo-horizontal.svg`, `favicon*`, `apple-touch-icon.png` — branding (originals in `brand/`).
 - `source_photos/` — unannotated originals; `tools/` — scripts that produced the annotated
-  building photo and the Unit 2B floor plan (run with `python3 tools/<script> <input> <output>`).
+  building photo, the Unit 2B floor plan, the gallery photos and the placeholders
+  (run with `python3 tools/<script> <input> <output>`).
 
 ### Adding photos
 
