@@ -162,11 +162,6 @@ ul.rh li::before {
   font-weight: 600;
 }
 
-.rh-availability span.rh-renovating {
-  color: var(--text-medium);
-  font-style: italic;
-}
-
 /* Bedroom/bathroom count: keep "3BR / 2BA" on one line on narrow screens */
 .rh-availability td.rh-size {
   white-space: nowrap;
@@ -566,5 +561,10 @@ footer a.rh-github:hover {
     padding-left: 0.5rem;
     padding-right: 0.5rem;
     font-size: 0.9375rem;
+  }
+
+  /* Drop "Available" from the upcoming badge (the column header says it) so it stays on one line */
+  .rh-availability .rh-wide {
+    display: none;
   }
 }
