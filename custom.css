@@ -142,6 +142,26 @@ ul.rh li::before {
   text-decoration: underline;
 }
 
+/* "Leased" badge: gray with black text */
+.rh-availability span.rh-leased {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  background-color: #d1d5db;
+  color: #000;
+  font-weight: 600;
+}
+
+/* Upcoming availability badge: calm yellow with black text */
+.rh-availability span.rh-upcoming {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  background-color: #fde68a;
+  color: #000;
+  font-weight: 600;
+}
+
 .rh-availability span.rh-renovating {
   color: var(--text-medium);
   font-style: italic;
