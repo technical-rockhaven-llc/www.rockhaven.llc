@@ -10,11 +10,20 @@ permissions:
   id-token: write
   actions: write
   pages: write
+# One deploy per branch at a time. A run that is already deploying is never cancelled; if several
+# are waiting, only the newest is kept. Pull-request runs get their own group (their job is skipped).
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   deploy:
     name: Publish Gallery to Github Pages
     if: ${{ github.repository != 'gautamkrishnar/github-pages-gallery' && github.event.head_commit.message != '' && github.event.head_commit.message != 'Initial commit' }}
     runs-on: ubuntu-latest
+    env:
+      # Unique per attempt, so an artifact left behind by a failed attempt cannot collide
+      # with the one a re-run uploads (deploy-pages fails if it finds two with the same name).
+      ARTIFACT_NAME: gh-pages-${{ github.run_attempt }}
     steps:
       - name: Checkout 🛎️
         uses:  actions/checkout@v4
@@ -28,13 +37,17 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: 'build_output'
-          name: gh-pages
+          name: ${{ env.ARTIFACT_NAME }}
       - name: Deploy to Github Pages 🚀
         uses: actions/deploy-pages@v4
         with:
-          artifact_name: gh-pages
+          artifact_name: ${{ env.ARTIFACT_NAME }}
           token: ${{ secrets.GITHUB_TOKEN }}
+      # Runs even when an earlier step failed, and removes this run's artifacts from every attempt.
+      # Cleanup is best-effort: it must not turn a successful deploy into a failed run.
       - name: Delete artifact 🗑️
+        if: always()
+        continue-on-error: true
         uses: geekyeggo/delete-artifact@v4
         with:
-          name: gh-pages
+          name: gh-pages-*
