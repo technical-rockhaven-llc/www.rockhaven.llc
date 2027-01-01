@@ -617,3 +617,31 @@ footer a.rh-github:hover {
     border: 0;
   }
 }
+
+/* Small phones (360px): the page leaves the table about 264px, so shrink the text,
+   the gaps between columns and the badges until its narrowest width fits */
+@media (max-width: 400px) {
+  .rh-availability th,
+  .rh-availability td {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .rh-availability th:first-child,
+  .rh-availability td:first-child {
+    padding-left: 0.5rem;
+  }
+
+  .rh-availability th:last-child,
+  .rh-availability td:last-child {
+    padding-right: 0.5rem;
+  }
+
+  .rh-availability a.rh-available,
+  .rh-availability span.rh-leased,
+  .rh-availability span.rh-upcoming {
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
+}
