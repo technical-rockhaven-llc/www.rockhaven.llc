@@ -531,3 +531,18 @@ footer a.rh-github:hover {
   }
 
 }
+
+/* Phones: the three columns need about 275px, more than the text column has at 360px.
+   Let the table use the full content width and tighten the cells so nothing is cut off. */
+@media (max-width: 480px) {
+  .rh-table-thumbs-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .rh-availability th,
+  .rh-availability td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.9375rem;
+  }
+}
