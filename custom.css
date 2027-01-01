@@ -549,6 +549,13 @@ footer a.rh-github:hover {
 
 /* Phones: tighter cells so the availability table fits the screen (360px and up) */
 @media (max-width: 480px) {
+  /* When the table is wider than its column, let it overhang both sides
+     equally instead of spilling past the right edge only */
+  .rh-table-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+
   .rh-availability th,
   .rh-availability td {
     padding-left: 0.5rem;
