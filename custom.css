@@ -167,6 +167,14 @@ ul.rh li::before {
   white-space: nowrap;
 }
 
+/* Unit name: keep "Detached garage" on one line. Narrower phones (under 390px)
+   do not have room for it beside the other columns, so it may still wrap there. */
+@media (min-width: 390px) {
+  .rh-availability td:first-child {
+    white-space: nowrap;
+  }
+}
+
 /* Banner at the top of a unit page */
 .rh-banner {
   margin: 0 0 1.5rem 0;
