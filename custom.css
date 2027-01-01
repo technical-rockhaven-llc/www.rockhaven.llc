@@ -127,23 +127,6 @@ ul.rh li::before {
   text-decoration: underline;
 }
 
-/* "Coming soon" badge: amber, used before a unit is formally listed */
-.rh-availability a.rh-coming-soon,
-.rh-availability span.rh-coming-soon {
-  display: inline-block;
-  padding: 0.25rem 0.6rem;
-  border-radius: 4px;
-  background-color: #fbbf24;
-  color: #3b2a04;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.rh-availability a.rh-coming-soon:hover {
-  background-color: #f59e0b;
-  text-decoration: underline;
-}
-
 /* "Leased" badge: gray with black text */
 .rh-availability span.rh-leased {
   display: inline-block;
