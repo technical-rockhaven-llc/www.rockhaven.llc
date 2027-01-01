@@ -4,6 +4,7 @@
   "title": "Rock Haven Property LLC",
   "sort-albums-by": "title",
   "sort-media-by": "filename",
+  "photo-preview": "copy",
   "download-photos": "copy",
   "cleanup": true,
   "theme": "cards",

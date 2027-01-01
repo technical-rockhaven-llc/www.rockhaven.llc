@@ -66,6 +66,14 @@ done
 # Inject the script tag into index.html
 sed -i -e 's|<footer>|<script src="public/move_thumbs.js"></script>\n      <footer>|' "build_output/index.html"
 inject_html "build_output/Unit-2B.html" "desc_u2b.html"
+inject_html "build_output/Aiken-Property-and-Common-Areas.html" "desc_property.html"
+
+# Albums that are not ready yet hold a single placeholder photo named coming-soon.jpg.
+# Their tiles on the home page stop being links, and their pages get a "coming soon" note.
+COMING_SOON_PAGES=$(sudo python3 mark_coming_soon.py build_output/index.html)
+for page in ${COMING_SOON_PAGES}; do
+  inject_html "build_output/${page}" "desc_coming_soon.html"
+done
 
 # Contents of build_output
 ls -la build_output/

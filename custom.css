@@ -67,10 +67,12 @@ ul.rh li::before {
   padding: 0 1.5rem;
 }
 
+/* The album tiles sit in a grid the same width as the table above them */
 .rh-thumbs-placeholder {
   flex: 0 0 auto;
-  display: flex;
-  justify-content: center;
+  width: 100%;
+  max-width: 800px;
+  padding: 0 1.5rem;
 }
 
 .rh-availability {
@@ -173,6 +175,14 @@ ul.rh li::before {
 .rh-banner.rh-banner-available a {
   color: inherit;
   text-decoration: underline;
+}
+
+/* Links inside a banner: same colour as the banner text, underlined so they read as links */
+.rh-nav .rh-banner a:link,
+.rh-nav .rh-banner a:visited {
+  color: inherit;
+  text-decoration: underline;
+  border-bottom: none;
 }
 
 .rh-nav li {
@@ -375,32 +385,60 @@ nav.breadcrumbs a:hover {
   color: var(--primary-hover);
 }
 
+/* Album tiles: three square tiles per row, two on a phone */
 #albums {
-  text-align: center;
-  padding: 0;
-  max-width: 100%;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
-  justify-content: center;
+  max-width: 752px;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
 }
 
 #albums a {
-  width: 200px;
-  height: 200px;
-  min-width: 200px;
-  min-height: 200px;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  margin: 0;
+  aspect-ratio: 1;
   background-size: cover !important;
   background-position: center !important;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#albums a[href]:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
 }
 
 #albums a .info {
-  font-size: 1rem;
+  box-sizing: border-box;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.875rem;
+  background: rgba(31, 40, 50, 0.72);
 }
 
 #albums a h3 {
-  font-size: 1.125rem;
+  margin: 0 0 0.15rem 0;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+/* Albums are sorted by title; the garage goes last */
+#albums a[style*="/Garage/"] {
+  order: 1;
+}
+
+/* An album that is not ready yet: grayed-out "Coming Soon!" photo, not a link (see mark_coming_soon.py) */
+#albums a.rh-coming-soon {
+  cursor: default;
+  box-shadow: var(--shadow-sm);
+}
+
+#albums a.rh-coming-soon .info {
+  background: rgba(75, 85, 99, 0.72);
 }
 
 /* Style heading sections */
@@ -526,8 +564,27 @@ footer a.rh-github:hover {
   }
 
   /* The container's 1rem padding already matches .rh-nav's mobile padding */
-  .rh-table-wrapper {
+  .rh-table-wrapper,
+  .rh-thumbs-placeholder {
     padding: 0;
   }
 
+}
+
+@media (max-width: 600px) {
+  #albums {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  /* Smaller titles so a long album name does not cover its photo */
+  #albums a .info {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  #albums a h3 {
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
 }

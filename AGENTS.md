@@ -13,6 +13,7 @@ You have broad freedom in this repo. Edit text, HTML, CSS, scripts, images and t
 | Customize the HTML | `bash customize_html.sh` | Run after every build. Uses `sudo` because Docker leaves `build_output/` owned by root on Linux |
 | Build + preview | `bash build_and_serve.sh` | Serves http://localhost:8000 |
 | Annotate photos / floor plan | `python3 tools/<script> <input> <output>` | Needs Pillow. Font paths are macOS system fonts; adjust them on Linux |
+| Prepare a photo for the gallery | `python3 tools/prepare_photo.py <original> "gallery/<Album>/NN-name.jpg" --caption "..."` | Resizes, converts to sRGB, strips EXIF/GPS. `tools/prepare_gallery.sh <originals folder>` re-creates every gallery photo |
 
 There are no unit tests. "It works" means: the build and customize steps finish without errors, and `build_output/index.html` and `build_output/Unit-2B.html` exist and contain your change. CI runs the same build on every pull request.
 
@@ -20,14 +21,17 @@ There are no unit tests. "It works" means: the build and customize steps finish 
 
 - `desc_index.html` — availability table and all text on the home page (injected into `index.html`)
 - `desc_u2b.html` — text on the Unit 2B page (injected into `Unit-2B.html`)
+- `desc_property.html` — text on the building and common areas page (injected into `Aiken-Property-and-Common-Areas.html`)
+- `desc_coming_soon.html` — note shown on the page of every album that is not ready yet
 - `custom.css` — theme overrides (layout, colors, tagline, table styles; classes use the `rh-` prefix)
 - `config.json` — thumbsup settings: site title, footer, sort order, home album name
-- `gallery/<Album>/` — photos, one folder per album; each album becomes a page. Files are ordered by filename (`00-…`, `01-…`)
-- `source_photos/` — unannotated originals; `tools/` — scripts that produced the annotated building photo and the floor plan
-- `customize_html.sh`, `inject_header.py`, `move_thumbs.js` — post-processing: injects the description HTML, logo lockup, favicons, footer GitHub link, and moves the thumbnails beside the table
+- `gallery/<Album>/` — photos, one folder per album; each album becomes a page and a tile on the home page, and the first file is the tile's cover. Files are ordered by filename (`00-…`, `01-…`)
+- `gallery/<Album>/coming-soon.jpg` — the only file in an album that is not ready yet: a grayed-out "Coming Soon!" placeholder made by `tools/make_coming_soon.py`. The tile of such an album is not a link
+- `source_photos/` — unannotated originals; `tools/` — scripts that produced the annotated building photo, the floor plan, the gallery photos and the placeholders. The full-size originals of the gallery photos are kept outside the repo; `tools/prepare_gallery.sh` records which original each photo came from
+- `customize_html.sh`, `inject_header.py`, `mark_coming_soon.py`, `move_thumbs.js` — post-processing: injects the description HTML, logo lockup, favicons, footer GitHub link, marks the "coming soon" tiles, and moves the album tiles below the table
 - `logo.svg`, `logo-horizontal.svg`, `favicon*`, `apple-touch-icon.png`, `brand/` — branding (originals in `brand/`)
 
-To add a page for another unit: add `gallery/<Unit name>/` with photos, a `desc_<unit>.html`, and an `inject_html` line for it at the end of `customize_html.sh`.
+To open the gallery of a unit that is "coming soon": delete its `coming-soon.jpg`, add photos prepared with `tools/prepare_photo.py` (never raw camera files: they are large and carry GPS data), a `desc_<unit>.html`, and an `inject_html` line for it in `customize_html.sh`. A new album works the same way, starting from a new `gallery/<Unit name>/` folder.
 
 ## Judgment boundaries
 
