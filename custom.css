@@ -144,9 +144,24 @@ ul.rh li::before {
   text-decoration: underline;
 }
 
-.rh-availability span.rh-renovating {
-  color: var(--text-medium);
-  font-style: italic;
+/* "Leased" badge: gray with black text */
+.rh-availability span.rh-leased {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  background-color: #d1d5db;
+  color: #000;
+  font-weight: 600;
+}
+
+/* Upcoming availability badge: calm yellow with black text */
+.rh-availability span.rh-upcoming {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  background-color: #fde68a;
+  color: #000;
+  font-weight: 600;
 }
 
 /* Bedroom/bathroom count: keep "3BR / 2BA" on one line on narrow screens */
@@ -586,5 +601,20 @@ footer a.rh-github:hover {
   #albums a h3 {
     font-size: 0.8125rem;
     line-height: 1.2;
+  }
+}
+
+/* Phones: tighter cells so the availability table fits the screen (360px and up) */
+@media (max-width: 480px) {
+  .rh-availability th,
+  .rh-availability td {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  /* Drop "Available" from the upcoming badge (the column header says it) so it stays on one line */
+  .rh-availability .rh-wide {
+    display: none;
   }
 }
