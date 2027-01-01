@@ -617,3 +617,13 @@ footer a.rh-github:hover {
     border: 0;
   }
 }
+
+/* Small phones (320px): tighter cells again so the table stays inside its column */
+@media (max-width: 359px) {
+  .rh-availability th,
+  .rh-availability td {
+    padding-left: 0.375rem;
+    padding-right: 0.375rem;
+    font-size: 0.875rem;
+  }
+}
