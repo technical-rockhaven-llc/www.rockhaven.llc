@@ -551,3 +551,13 @@ footer a.rh-github:hover {
   }
 
 }
+
+/* Phones: tighter cells so the availability table fits the screen (360px and up) */
+@media (max-width: 480px) {
+  .rh-availability th,
+  .rh-availability td {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 0.9375rem;
+  }
+}
