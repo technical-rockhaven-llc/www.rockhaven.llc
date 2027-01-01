@@ -560,4 +560,9 @@ footer a.rh-github:hover {
     padding-right: 0.5rem;
     font-size: 0.9375rem;
   }
+
+  /* Drop "Available" from the upcoming badge (the column header says it) so it stays on one line */
+  .rh-availability .rh-wide {
+    display: none;
+  }
 }
