@@ -1,5 +1,5 @@
 """Annotate the building photo with the Unit 2B entrance and side stairs.
-Usage: python3 annotate_front_photo.py source_photos/building-front.jpg "gallery/Unit 2B/00-building-front.jpg"
+Usage: python3 annotate_front_photo.py source_photos/building-front.jpg "gallery/Unit 2B/11-building-front.jpg"
 The stair path is an illustration: the real stairs are hidden behind the tree.
 """
 import sys
