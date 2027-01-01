@@ -142,6 +142,26 @@ ul.rh li::before {
   text-decoration: underline;
 }
 
+/* "Leased" badge: gray with black text */
+.rh-availability span.rh-leased {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  background-color: #d1d5db;
+  color: #000;
+  font-weight: 600;
+}
+
+/* Upcoming availability badge: calm yellow with black text */
+.rh-availability span.rh-upcoming {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  background-color: #fde68a;
+  color: #000;
+  font-weight: 600;
+}
+
 .rh-availability span.rh-renovating {
   color: var(--text-medium);
   font-style: italic;
@@ -532,9 +552,10 @@ footer a.rh-github:hover {
 
 }
 
-/* Phones: the three columns need about 275px, more than the text column has at 360px.
-   Let the table use the full content width and tighten the cells so nothing is cut off. */
+/* Phones: tighter cells so the availability table fits the screen (360px and up) */
 @media (max-width: 480px) {
+  /* Give the table the full content width so it stays centered instead of
+     spilling past the right edge of its column */
   .rh-table-thumbs-container {
     padding-left: 0;
     padding-right: 0;
@@ -542,7 +563,8 @@ footer a.rh-github:hover {
 
   .rh-availability th,
   .rh-availability td {
-    padding: 0.75rem 0.5rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
     font-size: 0.9375rem;
   }
 }
