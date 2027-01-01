@@ -31,7 +31,7 @@ Then open http://localhost:8000 in your browser.
 ## Content
 
 - `gallery/<Album>/` — photos, one folder per album. Files are sorted by filename; the first one is the album's tile on the home page.
-- `gallery/<Album>/coming-soon.jpg` — an album that is not ready yet holds only this grayed-out "Coming Soon!" placeholder.
+- `gallery/<Album>/coming-soon.jpg` — an album that is not ready yet holds only this grayed-out "Photos coming soon" placeholder.
 - `desc_index.html` — the availability table and text on the home page.
 - `desc_u2b.html` — the text on the Unit 2B page (`Unit-2B.html`).
 - `desc_property.html` — the text on the building and common areas page.

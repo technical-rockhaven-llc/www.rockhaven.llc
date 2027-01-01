@@ -42,7 +42,7 @@ photo "$PRO-102.jpg" "$A/02-front-entrance.jpg"        "Front entrance"
 photo "$PRO-105.jpg" "$A/03-shared-stairwell.jpg"      "Shared stairwell"
 photo "PXL_20260904_231100153.jpg" "$A/04-hallway-ceiling.jpg" "Pressed-tin ceiling in the hallway" --gamma 1.35
 photo "$PRO-126.jpg" "$A/05-rear-of-building.jpg"      "Rear of the building"
-photo "$PRO-132.jpg" "$A/06-back-yard.jpg"             "Back yard"
+photo "$PRO-132.jpg" "$A/06-grounds-behind-building.jpg" "Grounds behind the building"
 photo "$PRO-128.jpg" "$A/07-garage-and-driveway.jpg"   "Detached garage and driveway"
 photo "$PRO-129.jpg" "$A/08-garage.jpg"                "Detached garage"
 
@@ -61,7 +61,7 @@ photo "$PRO-123.jpg" "$B/08-bathroom.jpg"              "Bathroom"
 photo "$PRO-124.jpg" "$B/09-bathroom-vanity.jpg"       "Bathroom"
 photo "$PRO-105.jpg" "$B/10-entry-door.jpg"            "Unit 2B entry door"
 
-# --- Albums without photos yet: one grayed-out "Coming Soon!" placeholder each ----------------
+# --- Albums without photos yet: one grayed-out "Photos coming soon" placeholder each ----------
 soon "$PRO-102.jpg"  "Unit 1"
 soon "${FLY}_35.jpg" "Unit 2A" --crop 150,310,1350,1510
 soon "${FLY}_34.jpg" "Unit 3"  --crop 489,236,1589,1336

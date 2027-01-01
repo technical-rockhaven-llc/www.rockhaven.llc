@@ -26,7 +26,7 @@ There are no unit tests. "It works" means: the build and customize steps finish 
 - `custom.css` — theme overrides (layout, colors, tagline, table styles; classes use the `rh-` prefix)
 - `config.json` — thumbsup settings: site title, footer, sort order, home album name
 - `gallery/<Album>/` — photos, one folder per album; each album becomes a page and a tile on the home page, and the first file is the tile's cover. Files are ordered by filename (`00-…`, `01-…`)
-- `gallery/<Album>/coming-soon.jpg` — the only file in an album that is not ready yet: a grayed-out "Coming Soon!" placeholder made by `tools/make_coming_soon.py`. The tile of such an album is not a link
+- `gallery/<Album>/coming-soon.jpg` — the only file in an album that is not ready yet: a grayed-out "Photos coming soon" placeholder made by `tools/make_coming_soon.py`. The tile of such an album is not a link
 - `source_photos/` — unannotated originals; `tools/` — scripts that produced the annotated building photo, the floor plan, the gallery photos and the placeholders. The full-size originals of the gallery photos are kept outside the repo; `tools/prepare_gallery.sh` records which original each photo came from
 - `customize_html.sh`, `inject_header.py`, `mark_coming_soon.py`, `move_thumbs.js` — post-processing: injects the description HTML, logo lockup, favicons, footer GitHub link, marks the "coming soon" tiles, and moves the album tiles below the table
 - `logo.svg`, `logo-horizontal.svg`, `favicon*`, `apple-touch-icon.png`, `brand/` — branding (originals in `brand/`)

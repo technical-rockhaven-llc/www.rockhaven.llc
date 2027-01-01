@@ -1,8 +1,8 @@
-"""Make the grayed-out "Coming Soon!" placeholder for an album that has no photos yet.
+"""Make the grayed-out "Photos coming soon" placeholder for an album that has no photos yet.
 Usage: python3 make_coming_soon.py <input> "gallery/<Album>/coming-soon.jpg" [--crop L,T,R,B]
 
-The output is a square, faded black-and-white version of the input with "Coming Soon!" across
-the middle, so the text stays in view however the album tile is cropped. Keep the file name:
+The output is a square, faded black-and-white version of the input with "Photos coming soon"
+across the middle, so the text stays in view however the album tile is cropped. Keep the file name:
 customize_html.sh and custom.css treat an album whose cover is coming-soon.jpg as not ready.
 --crop takes a pixel box in the rotated original; without it the centre square is used.
 """
@@ -13,7 +13,8 @@ import os
 from PIL import Image, ImageCms, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 SIZE = 800
-TEXT = "Coming Soon!"
+MARGIN = 48
+TEXT = "Photos coming soon"  # about the photos, not the unit: most of these units are leased
 NAVY = (48, 65, 79)
 FONTS = [  # first one found wins: macOS, then common Linux fonts
     "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
@@ -46,9 +47,14 @@ out = Image.blend(gray.convert("RGB"), Image.new("RGB", (SIZE, SIZE), (236, 238,
 font_path = next((p for p in FONTS if os.path.exists(p)), None)
 if font_path is None:
     raise SystemExit("No font found; add a bold TrueType font path to FONTS")
-font = ImageFont.truetype(font_path, 88)
 draw = ImageDraw.Draw(out, "RGBA")
-left, top, right, bottom = draw.textbbox((0, 0), TEXT, font=font)
+size = 88
+while True:  # largest size that leaves a margin on both sides
+    font = ImageFont.truetype(font_path, size)
+    left, top, right, bottom = draw.textbbox((0, 0), TEXT, font=font)
+    if right - left <= SIZE - 2 * MARGIN:
+        break
+    size -= 2
 band = (bottom - top) + 100
 # The band sits above the middle: the album title covers the bottom of the tile
 centre = round(SIZE * 0.40)

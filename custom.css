@@ -431,7 +431,7 @@ nav.breadcrumbs a:hover {
   order: 1;
 }
 
-/* An album that is not ready yet: grayed-out "Coming Soon!" photo, not a link (see mark_coming_soon.py) */
+/* An album that is not ready yet: grayed-out "Photos coming soon" photo, not a link (see mark_coming_soon.py) */
 #albums a.rh-coming-soon {
   cursor: default;
   box-shadow: var(--shadow-sm);

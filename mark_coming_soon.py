@@ -1,7 +1,7 @@
 """Turn the home-page tiles of albums that are not ready yet into "coming soon" tiles.
 
 An album is not ready when its cover photo is the placeholder coming-soon.jpg (made by
-tools/make_coming_soon.py). Its tile stops being a link, says "Coming soon" to screen readers,
+tools/make_coming_soon.py). Its tile stops being a link, says "Photos coming soon" to screen readers,
 and uses the full-size placeholder instead of the small preview so the text in it stays sharp.
 Prints the page of each such album, one per line, so customize_html.sh can add a note to it.
 Usage: python3 mark_coming_soon.py build_output/index.html
@@ -24,7 +24,7 @@ def mark(match):
         if url and (path.parent / unquote(url.group(1))).is_file():
             style = sharp
             break
-    inner = SUMMARY.sub('<div class="summary rh-sr">Coming soon</div>', inner)
+    inner = SUMMARY.sub('<div class="summary rh-sr">Photos coming soon</div>', inner)
     return f'<a class="rh-coming-soon" aria-disabled="true" {style}>{inner}</a>'
 
 
